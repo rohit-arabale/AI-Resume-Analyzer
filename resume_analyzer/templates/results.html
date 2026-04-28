@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Career Analysis — ResumeAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <i class="fa-solid fa-brain"></i>
+      <span>Resume<strong>AI</strong></span>
+    </a>
+    <div style="display:flex;gap:1rem;align-items:center">
+      <a href="/upload" class="btn btn-outline"><i class="fa-solid fa-redo"></i> Analyze Again</a>
+      <a href="/" class="btn btn-primary">Home</a>
+    </div>
+  </div>
+</nav>
+
+<!-- No data guard -->
+<div id="noData" style="display:none" class="no-data-page">
+  <div class="no-data-card">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h2>No Analysis Data Found</h2>
+    <p>Please upload a resume first to see your results.</p>
+    <a href="/upload" class="btn btn-primary btn-lg">Upload Resume</a>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" style="display:none">
+
+  <!-- Summary hero -->
+  <div class="results-hero">
+    <div class="container">
+      <div class="results-hero-inner">
+        <div class="results-main">
+          <div class="results-badge"><i class="fa-solid fa-check-circle"></i> Analysis Complete</div>
+          <h1>Your Career Analysis</h1>
+          <div class="predicted-role">
+            <div class="role-icon-big" id="roleIcon">🎯</div>
+            <div>
+              <div class="role-label">Best-Fit Career Role</div>
+              <div class="role-name" id="roleName">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="confidence-ring-wrap">
+          <div class="confidence-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="ring-bg"/>
+              <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-pct" id="ringPct">—</span>
+              <span class="ring-sub">Confidence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container results-grid">
+
+    <!-- Left column -->
+    <div class="results-left">
+
+      <!-- Skill match chart -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-chart-pie"></i>
+          <h2>Skill Match Overview</h2>
+        </div>
+        <div class="chart-row">
+          <div class="chart-wrap"><canvas id="skillPieChart"></canvas></div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+      </div>
+
+      <!-- Skill gap bars -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-chart-bar"></i>
+          <h2>Skill Gap Analysis</h2>
+        </div>
+        <div class="skill-gap-list" id="skillGapList"></div>
+      </div>
+
+      <!-- Detected skills -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-tags"></i>
+          <h2>Detected Skills</h2>
+          <span class="card-badge" id="skillCount"></span>
+        </div>
+        <div class="skill-chips" id="skillChips"></div>
+      </div>
+
+    </div>
+
+    <!-- Right column -->
+    <div class="results-right">
+
+      <!-- AI Resume Tips -->
+      <div class="card card-gradient-blue">
+        <div class="card-header">
+          <i class="fa-solid fa-lightbulb"></i>
+          <h2>AI Resume Tips</h2>
+          <span class="ai-badge">Gemini AI</span>
+        </div>
+        <div class="ai-content" id="resumeTips"></div>
+      </div>
+
+      <!-- Career Roadmap -->
+      <div class="card card-gradient-purple">
+        <div class="card-header">
+          <i class="fa-solid fa-road"></i>
+          <h2>Career Roadmap</h2>
+          <span class="ai-badge">Gemini AI</span>
+        </div>
+        <div class="roadmap-content" id="careerRoadmap"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA footer -->
+  <div class="results-cta">
+    <div class="container">
+      <p>Want to analyze a different resume?</p>
+      <a href="/upload" class="btn btn-primary">
+        <i class="fa-solid fa-upload"></i> Upload Another Resume
+      </a>
+    </div>
+  </div>
+
+</div><!-- /dashboard -->
+
+<footer class="footer footer-mini">
+  <div class="container">
+    <p>© 2025 ResumeAI — Powered by scikit-learn & Google Gemini by Rohit Arabale</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/results.js"></script>
+</body>
+</html>

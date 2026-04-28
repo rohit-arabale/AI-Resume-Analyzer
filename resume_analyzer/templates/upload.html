@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Resume — ResumeAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <i class="fa-solid fa-brain"></i>
+      <span>Resume<strong>AI</strong></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#how">How It Works</a></li>
+    </ul>
+    <a href="/" class="btn btn-outline">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="upload-page">
+  <div class="upload-container">
+    <div class="upload-header">
+      <div class="upload-icon-wrap">
+        <i class="fa-solid fa-file-arrow-up"></i>
+      </div>
+      <h1>Analyze Your Resume</h1>
+      <p>Upload your resume and our AI will predict your career fit, detect skills, and generate your personalised roadmap.</p>
+    </div>
+
+    <!-- Drop zone -->
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-zone-inner">
+        <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+        <p class="drop-title">Drag & drop your resume here</p>
+        <p class="drop-sub">or click to browse files</p>
+        <div class="drop-formats">
+          <span><i class="fa-solid fa-file-pdf"></i> PDF</span>
+          <span><i class="fa-solid fa-file-word"></i> DOCX</span>
+          <span><i class="fa-solid fa-weight-hanging"></i> Max 5 MB</span>
+        </div>
+      </div>
+      <input type="file" id="fileInput" name="resume" accept=".pdf,.docx" hidden/>
+    </div>
+
+    <!-- File selected preview -->
+    <div class="file-preview" id="filePreview" style="display:none">
+      <div class="file-info">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <div>
+          <span class="file-name" id="fileName"></span>
+          <span class="file-size" id="fileSize"></span>
+        </div>
+        <button class="remove-file" id="removeFile"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="upload-error" id="uploadError" style="display:none">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span id="errorText"></span>
+    </div>
+
+    <!-- Submit button -->
+    <button class="btn btn-primary btn-lg btn-full" id="analyzeBtn" disabled>
+      <i class="fa-solid fa-magnifying-glass-chart"></i>
+      Analyze with AI
+    </button>
+
+    <div class="upload-note">
+      <i class="fa-solid fa-lock"></i>
+      Your resume is processed securely and deleted immediately after analysis.
+    </div>
+  </div>
+
+  <!-- Tips sidebar -->
+  <div class="upload-tips">
+    <h3><i class="fa-solid fa-circle-info"></i> Tips for Best Results</h3>
+    <ul>
+      <li><i class="fa-solid fa-check"></i> Use a text-based PDF (not a scanned image)</li>
+      <li><i class="fa-solid fa-check"></i> Include a Skills section in your resume</li>
+      <li><i class="fa-solid fa-check"></i> List all tools and technologies you know</li>
+      <li><i class="fa-solid fa-check"></i> Include project descriptions with tech stack</li>
+      <li><i class="fa-solid fa-check"></i> Keep the resume format clean and simple</li>
+    </ul>
+
+    <div class="tips-roles">
+      <h4>Detectable Roles</h4>
+      <div class="tip-role-chips">
+        <span>Data Scientist</span><span>Web Developer</span>
+        <span>AI Engineer</span><span>Cloud Engineer</span>
+        <span>Cybersecurity Analyst</span><span>Data Engineer</span>
+        <span>Mobile Developer</span><span>DevOps Engineer</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Loading overlay ─────────────────────────────────────────────────────── -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none">
+  <div class="loading-card">
+    <div class="loading-animation">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+      <div class="orbit-core"><i class="fa-solid fa-brain"></i></div>
+    </div>
+    <h2 id="loadingTitle">Analysing your resume with AI…</h2>
+    <p id="loadingSubtitle">Extracting text and detecting skills</p>
+    <div class="loading-progress">
+      <div class="loading-progress-fill" id="loadingBar"></div>
+    </div>
+    <div class="loading-steps">
+      <div class="ls" id="ls1"><i class="fa-solid fa-circle-notch fa-spin"></i> Extracting text</div>
+      <div class="ls" id="ls2"><i class="fa-solid fa-circle"></i> Detecting skills</div>
+      <div class="ls" id="ls3"><i class="fa-solid fa-circle"></i> Predicting career role</div>
+      <div class="ls" id="ls4"><i class="fa-solid fa-circle"></i> Generating AI insights</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer footer-mini">
+  <div class="container">
+    <p>© 2025 ResumeAI — AI-powered career intelligence by Rohit Arabale</p>
+  </div>
+</footer>
+
+<script src="/static/js/upload.js"></script>
+</body>
+</html>
